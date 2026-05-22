@@ -2,3 +2,9 @@ node_modules/
 dist/
 .env
 .env.local
+
+# vue-tsc / Volar generated intermediate files
+*.vue.js
+*.vue.d.ts
+src/**/*.js
+src/**/*.d.ts
