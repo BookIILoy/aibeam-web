@@ -23,6 +23,10 @@ export const useReportStore = defineStore('report', () => {
     report.value?.allPlayers.filter(p => p.hasUnresolved || p.hasAnyLost).length ?? 0
   );
 
+  const tradeCount = computed(() =>
+    report.value?.allPlayers.filter(p => !p.hasUnresolved && !p.hasAnyLost && p.hasAnyTrade).length ?? 0
+  );
+
   async function load(id: string) {
     loading.value = true;
     error.value   = null;
@@ -35,5 +39,5 @@ export const useReportStore = defineStore('report', () => {
     }
   }
 
-  return { report, loading, error, search, showOnly, filteredPlayers, unresolvedCount, load };
+  return { report, loading, error, search, showOnly, filteredPlayers, unresolvedCount, tradeCount, load };
 });

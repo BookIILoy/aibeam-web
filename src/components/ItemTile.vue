@@ -101,11 +101,11 @@ const tiles = computed<Tile[]>(() => {
     return result;
   }
 
-  if (item.deposited      > 0) result.push(makeTile('', true,  item.deposited,      null));
-  if (item.lost           > 0) result.push(makeTile('', true,  item.lost,           '💀'));
-  if (item.tradeReturned  > 0) result.push(makeTile('ring-2 ring-blue-400/80', false, item.tradeReturned, null));
   const red = Math.max(0, item.balance);
   if (red                 > 0) result.push(makeTile('ring-2 ring-red-500/80',  false, red,                null));
+  if (item.deposited      > 0) result.push(makeTile('', true,  item.deposited,      null));
+  if (item.tradeReturned  > 0) result.push(makeTile('ring-2 ring-blue-400/80', false, item.tradeReturned, null));
+  if (item.lost           > 0) result.push(makeTile('', true,  item.lost,           '💀'));
 
   return result;
 });

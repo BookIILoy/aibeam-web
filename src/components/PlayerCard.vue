@@ -12,7 +12,7 @@
       </span>
     </div>
     <div class="px-4 py-3 flex flex-wrap gap-3">
-      <ItemTile v-for="item in player.items" :key="item.baseKey" :item="item" />
+      <ItemTile v-for="item in sortedItems" :key="item.baseKey" :item="item" />
     </div>
   </div>
 </template>
@@ -38,4 +38,18 @@ const colorMap = {
 const nameColor  = computed(() => colorMap[statusInfo.value.color].name);
 const badgeClass = computed(() => colorMap[statusInfo.value.color].badge);
 const cardClass  = computed(() => colorMap[statusInfo.value.color].card);
+
+function itemPriority(item: import('@/models/report').ItemLedger): number {
+  if (item.balance > 0)                                return 0;
+  if (item.deposited > 0 && !item.isTradeDeposit)      return 1;
+  if (item.isTradeDeposit || item.tradeReturned > 0)   return 2;
+  if (item.lost > 0)                                   return 3;
+  return 4;
+}
+
+const sortedItems = computed(() =>
+  [...props.player.items].sort(
+    (a, b) => itemPriority(a) - itemPriority(b) || a.displayName.localeCompare(b.displayName)
+  )
+);
 </script>

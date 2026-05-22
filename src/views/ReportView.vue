@@ -29,20 +29,20 @@
       <!-- KPI row -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center">
-          <div class="text-2xl font-bold text-red-400">{{ store.unresolvedCount }}</div>
-          <div class="text-xs text-gray-400 mt-1">Unresolved</div>
-        </div>
-        <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center">
-          <div class="text-2xl font-bold text-green-400">{{ store.report.allPlayers.length - store.unresolvedCount }}</div>
-          <div class="text-xs text-gray-400 mt-1">Resolved</div>
-        </div>
-        <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center">
           <div class="text-2xl font-bold text-gray-100">{{ store.report.allPlayers.length }}</div>
           <div class="text-xs text-gray-400 mt-1">Total Players</div>
         </div>
-        <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 text-center">
-          <div class="text-2xl font-bold text-blue-400">{{ store.report.guildItemSummary.length }}</div>
-          <div class="text-xs text-gray-400 mt-1">Unique Items</div>
+        <div class="bg-red-950/30 border border-red-900/50 rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-red-400">{{ store.unresolvedCount }}</div>
+          <div class="text-xs text-gray-400 mt-1">Unresolved</div>
+        </div>
+        <div class="bg-blue-950/30 border border-blue-900/50 rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-blue-400">{{ store.tradeCount }}</div>
+          <div class="text-xs text-gray-400 mt-1">Returned via Trade</div>
+        </div>
+        <div class="bg-green-950/30 border border-green-900/50 rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-green-400">{{ store.report.allPlayers.length - store.unresolvedCount - store.tradeCount }}</div>
+          <div class="text-xs text-gray-400 mt-1">Resolved (Self)</div>
         </div>
       </div>
 
